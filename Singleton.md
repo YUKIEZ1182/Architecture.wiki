@@ -7,3 +7,32 @@ Singleton เป็นรูปแบบของ Design Pattern มักจะ
 * การสร้าง Static Method สำหรับการเข้าถึง Instance สร้างเมทอดที่สามารถเรียกใช้ได้จากภายนอกและสร้าง instance ของคลาส
 * การเก็บ Instance เอาไว้ เพื่อให้สามารถเรียกใช้ instance นี้ได้ตลอดเวลาโดยไม่ต้องสร้างใหม่ทุกครั้ง
 
+![image](https://github.com/YUKIEZ1182/Architecture/assets/128966973/c1cc6b2b-f8e2-4972-9154-61b00267c467)
+
+
+
+`const Singleton = (function(){
+    let pManager
+  
+    function ProcessManager() { /*...*/ }
+  
+    function createProcessManager()
+    {
+      pManager = new ProcessManager()
+      return pManager
+    }
+  
+    return {
+        getProcessManager: () =>
+        {
+          if(!pManager)
+            pManager = createProcessManager()
+          return pManager
+        }
+    }
+  })()
+  
+  const singleton = Singleton.getProcessManager()
+  const singleton2 = Singleton.getProcessManager()
+  
+  console.log(singleton === singleton2)`
